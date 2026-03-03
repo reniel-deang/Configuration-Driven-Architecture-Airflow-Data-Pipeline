@@ -1,0 +1,55 @@
+#PIPELINE NAME (REQUIRED VARIABLE FOR LOGGER)
+pipelinename: "MTTR_BB"
+
+# DAG CONFIGURATIONS
+dag_name: MTTR_WIRELESS_PERCENTILE
+dag_description: "MTTR WIRELESS PERCENTILE Migration from BQ_GCS_OKR Pipeline"
+dag_schedule: "0 0 15 * *"
+latency: 0
+project_name: MTTR_WIRELESS_PERCENTILE
+manifest_path: dbt_setup_NAI/dbt_dags/target/manifest.json
+project_path: "/apps/DASHBOARD/airflow-project/dags/NAI_setup/"
+profile_path: "/apps/DASHBOARD/airflow-project/dags/NAI_setup/profiles/"
+
+# DEFAULT ARGUMENTS FOR YOUR DAG FILE
+default_args:
+  owner: "NIYELO_TEST"
+  depends_on_past: false
+  retries: 0
+
+#TAGS YOU WANT TO ADD IN DAG
+tags:
+
+  - reniel
+  - test
+  - BQ
+  - GCS
+  - OKR
+  - MTTRWIRELESSPERCENTILE
+  - Monthly
+
+#GCS PROJECT ID and Account (FOR SETTING PROJECT AND ACCOUNT)
+gcsprojectID: "globe-ntg-ntgfs-pd"
+gcsAccount: ""
+
+# BQ SQL CONFIGS
+# SOURCE BIG QUERY
+mysqlconnKey: "mysql_fs"
+bqprojectID: "globe-ntg-ntgfs-pd"
+bqdatasetID: "z3_acs_shr_dar_prd"
+bqtableName: "meta_4weeks_town_android_lte_mobile_metrics_vw"
+bqLocation: "asia-southeast1" 
+
+# GCS BUCKET CONFIGS
+# TARGET PATH OF CSV TO BE UPLOADED
+gcsbucketPath: "gs://nai_gsc/okr"
+
+# CLOUDSQL CONFIGS
+#TARGET DATABASE THAT CSV NEEDS TO UPLOAD
+cloudsqlprojectID: "glo-ntg-ntgsb-project-sbx"
+cloudsqlInstance: "naidar-database"
+cloudsqlDb: "NTG_OKR"
+cloudsqlTable: "okr_stagingtown_test"
+
+#SQL PIPELINE PATH
+sqlPath: "/apps/DASHBOARD/airflow-project/dags/BQ_GCS_OKR/sql/mttr_wireless_percentile.sql"
