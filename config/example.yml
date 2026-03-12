@@ -1,0 +1,64 @@
+#PIPELINE NAME (REQUIRED VARIABLE FOR LOGGER)
+pipelinename: "EXAMPLE_AIRFLOW_PIPELINE_NAME"
+
+# DAG CONFIGURATIONS
+dag_name: EXAMPLE_DAG_NAME
+dag_description: "Example Dag Description"
+dag_schedule: "0 0 15 * *"
+latency: 0
+project_name: EXAMPLE_PROJECT_NAME
+manifest_path: example.json
+project_path: ""
+profile_path: ""
+
+# DEFAULT ARGUMENTS FOR YOUR DAG FILE
+default_args:
+  owner: "RENIEL_DEANG"
+  depends_on_past: false
+  retries: 0
+
+#TAGS YOU WANT TO ADD IN DAG
+tags:
+
+  - example
+  - tags
+  - for
+  - apache
+  - airflow
+  - reniel
+  - deang
+
+#GCS PROJECT ID and Account (FOR SETTING PROJECT AND ACCOUNT)
+gcsprojectID: ""
+gcsAccount: ""
+
+# BQ SQL CONFIGS
+# SOURCE BIG QUERY
+mysqlconnKey: ""
+bqprojectID: ""
+bqdatasetID: ""
+bqtableName: ""
+bqLocation: "" 
+
+# TARGET BIG QUERY (FOR TEMPORARY STORAGE)
+targetbqprojectID: ""
+targetbqdatasetID: ""
+targetbqLocation: "" 
+
+# GCS BUCKET CONFIGS
+# TARGET PATH OF CSV TO BE UPLOADED
+gcsbucketPath: ""
+
+# CLOUDSQL CONFIGS
+#TARGET DATABASE THAT CSV NEEDS TO UPLOAD
+cloudsqlprojectID: ""
+cloudsqlInstance: ""
+cloudsqlDb: ""
+cloudsqlTable: ""
+
+#SQL PIPELINE PATH
+sqlPath: ""
+
+# ENV PATH (FOR CLOUDSQL OR DATABASE .env)
+
+envPath: ""

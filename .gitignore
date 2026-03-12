@@ -2,3 +2,5 @@ __pycache__/
 creds/
 logs/
 env/
+config/mttr_bb.yml
+config/mttr_wireless_percentile.yml

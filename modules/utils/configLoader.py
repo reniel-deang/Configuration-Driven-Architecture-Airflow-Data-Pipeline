@@ -20,24 +20,6 @@ def deep_merge(defaults: dict, override: dict) -> dict:
             result[k] = v
     return result
 
-# def load_config(yml_path: str, defaults: dict = None) -> Config:
-#     defaults = defaults or {}
-#     path = Path(yml_path)
-
-#     if not path.exists():
-#         raise FileNotFoundError(f"Config file not found: {yml_path}")
-
-#     with path.open() as f:
-#         data = yaml.safe_load(f) or {}
-
-#     merged = deep_merge(defaults, data)
-
-#     # Ensure these exist even if YAML doesn't define them
-#     merged.setdefault("default_args", {})
-#     merged.setdefault("tags", [])
-
-#     return Config(**merged)
-
 def load_config(yml_path: str, defaults: dict = None) -> Config:
     defaults = defaults or {}
     path = Path(yml_path)
